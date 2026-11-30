@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "enka_visuals",
+  "version": "${version}",
+  "name": "Enka Visuals",
+  "description": "Client-side PvP visuals and a compact HUD in a burgundy and sand theme.",
+  "authors": ["Enka"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.enka.visuals.client.EnkaVisualsClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
