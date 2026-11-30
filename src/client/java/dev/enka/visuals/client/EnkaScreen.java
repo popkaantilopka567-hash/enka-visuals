@@ -31,7 +31,8 @@ public final class EnkaScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        renderBackground(g, mouseX, mouseY, delta);
+        // The in-game screen stack may already blur the world this frame.
+        // Keep our own dim layer and avoid requesting a second blur.
         g.fill(0, 0, width, height, 0x990A090A);
         g.fill(panelX, panelY, panelX + panelW, panelY + panelH, INK);
         g.fill(panelX, panelY, panelX + panelW, panelY + 2, WINE);
