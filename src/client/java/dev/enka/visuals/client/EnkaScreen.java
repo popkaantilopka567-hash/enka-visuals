@@ -2,6 +2,7 @@ package dev.enka.visuals.client;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 public final class EnkaScreen extends Screen {
@@ -100,8 +101,10 @@ public final class EnkaScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0) {
+    public boolean mouseClicked(MouseButtonEvent click, boolean doubleClick) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+        if (click.button() == 0) {
             int tx = panelX + 21;
             for (int i = 0; i < TABS.length; i++) {
                 int tw = font.width(TABS[i]) + 22;
@@ -124,7 +127,7 @@ public final class EnkaScreen extends Screen {
                 }
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubleClick);
     }
 
     @Override public boolean isPauseScreen() { return false; }
